@@ -1,0 +1,11 @@
+node_modules
+.next
+.npm-cache
+*.tsbuildinfo
+.env
+.env.*
+Dockerfile
+.dockerignore
+README.md
+cache
+AGENTS.md

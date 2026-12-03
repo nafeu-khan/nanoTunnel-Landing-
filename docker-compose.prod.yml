@@ -1,0 +1,47 @@
+# PRODUCTION: built images, Next.js standalone server + Express, backend internal only.
+#   cp .env.example .env            # set SITE_NAME etc.
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Changing .env later needs no rebuild: `docker compose -f docker-compose.prod.yml up -d`.
+name: landing
+
+services:
+  backend:
+    build: ./backend
+    image: landing-backend:latest
+    env_file: .env
+    environment:
+      PORT: "4000"
+      HOST: 0.0.0.0
+      DOWNLOADS_DIR: /data/downloads
+      CATALOG_FILE: /app/data/apps.json
+      STATS_FILE: /data/stats/downloads.json
+    volumes:
+      - ${DOWNLOADS_PATH:-./backend/downloads}:/data/downloads:ro
+      # edit the app catalog without rebuilding (reloaded automatically)
+      - ./backend/data/apps.json:/app/data/apps.json:ro
+      - download-stats:/data/stats
+    expose:
+      - "4000"
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 256m
+
+  frontend:
+    build: ./frontend
+    image: landing-frontend:latest
+    env_file: .env
+    environment:
+      BACKEND_URL: http://backend:4000
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-3090}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    cpus: 1
+    mem_limit: 512m
+
+volumes:
+  download-stats:

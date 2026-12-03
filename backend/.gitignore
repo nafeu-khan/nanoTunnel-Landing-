@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.env
+data/stats/
+# Installers are deployed separately; keep only the READMEs.
+downloads/*/*
+!downloads/*/README.md
+*.log

@@ -1,0 +1,10 @@
+node_modules
+.npm-cache
+.env
+.env.*
+!.env.example
+downloads/*
+!downloads/README.md
+data/stats
+.git
+*.log

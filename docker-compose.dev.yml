@@ -1,0 +1,56 @@
+# DEVELOPMENT: source mounted, hot reload (next dev + node --watch).
+#   docker compose -f docker-compose.dev.yml up
+# Site: http://127.0.0.1:${DEV_WEB_PORT:-3091}   API (direct): http://127.0.0.1:${DEV_API_PORT:-4001}
+# Runs as your user (UID/GID) so files created in the tree stay yours.
+name: landing-dev
+
+x-node: &node
+  image: node:24-alpine
+  user: "${UID:-1000}:${GID:-1000}"
+  env_file: .env
+  restart: "no"
+
+services:
+  backend:
+    <<: *node
+    working_dir: /app
+    command: sh -c "[ -d node_modules ] || npm ci; npm run dev"
+    environment:
+      NODE_ENV: development
+      HOME: /tmp
+      npm_config_cache: /tmp/.npm
+      PORT: "4000"
+      HOST: 0.0.0.0
+      # dev uses ./backend/downloads, ./backend/data/apps.json and ./backend/data/stats
+    volumes:
+      - ./backend:/app
+    ports:
+      - "127.0.0.1:${DEV_API_PORT:-4001}:4000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    cpus: 1
+    mem_limit: 512m
+
+  frontend:
+    <<: *node
+    working_dir: /app
+    command: sh -c "[ -d node_modules ] || npm ci; npx next dev -H 0.0.0.0 -p 3000"
+    environment:
+      NODE_ENV: development
+      HOME: /tmp
+      npm_config_cache: /tmp/.npm
+      NEXT_TELEMETRY_DISABLED: "1"
+      BACKEND_URL: http://backend:4000
+      SITE_URL: http://127.0.0.1:${DEV_WEB_PORT:-3091}
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "127.0.0.1:${DEV_WEB_PORT:-3091}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    cpus: 2
+    mem_limit: 2g

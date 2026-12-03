@@ -1,0 +1,20 @@
+{
+  "name": "landing-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App catalog and installer downloads API for the landing site",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0"
+  }
+}

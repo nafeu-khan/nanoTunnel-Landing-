@@ -1,0 +1,10 @@
+.env
+node_modules
+.next
+.npm-cache
+*.tsbuildinfo
+# installers are large binaries: keep them out of git
+backend/downloads/**
+!backend/downloads/**/
+!backend/downloads/**/README.md
+backend/data/stats/

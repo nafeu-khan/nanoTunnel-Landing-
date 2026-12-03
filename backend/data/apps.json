@@ -1,0 +1,99 @@
+{
+  "apps": [
+    {
+      "slug": "nanotunnel",
+      "name": "nanoTunnel",
+      "status": "available",
+      "tagline": "An agentless SSH workstation that never weighs on your servers.",
+      "description": "nanoTunnel is a desktop and Android SSH workstation: terminal, file manager, tunnels and a live server dashboard in one app, with nothing to install on your servers. Monitoring reuses the SSH connection you already have and does the math on your machine, so the servers you watch barely notice.",
+      "icon": "nanotunnel",
+      "accent": "#38bdf8",
+      "version": "0.1.0",
+      "platforms": ["linux", "windows", "macos", "android"],
+      "features": [
+        {
+          "title": "Terminal",
+          "body": "A fast xterm-based SSH terminal with password, key and SSH-agent auth, jump hosts, and multiple shells per connection.",
+          "icon": "terminal"
+        },
+        {
+          "title": "Persistent sessions",
+          "body": "Commands keep running after you close the tab, disconnect or quit, and you reattach when you reconnect. nanoTunnel ships its own session keeper, so tmux is not required.",
+          "icon": "session"
+        },
+        {
+          "title": "Agentless live dashboard",
+          "body": "CPU, memory, disk and network are read from /proc over the existing SFTP channel: one connection per server and no process spawned per sample. It polls every 2 s while visible, every 15 s in the background and not at all when minimized, with the math done on your side.",
+          "icon": "gauge"
+        },
+        {
+          "title": "SFTP file manager",
+          "body": "Browse, upload and download with progress, rename, delete and create folders. Edit text files in place on the server.",
+          "icon": "folder"
+        },
+        {
+          "title": "Port forwarding",
+          "body": "Open local tunnels to remote services from a dedicated Tunnels tab.",
+          "icon": "tunnel"
+        },
+        {
+          "title": "Server management on demand",
+          "body": "System, Docker, Logs with live follow, and Cron views that only run when you open them.",
+          "icon": "server"
+        },
+        {
+          "title": "Alerts",
+          "body": "Choose per server between in-app alerts or on-server checks via cron, delivered to webhook or bot channels.",
+          "icon": "bell"
+        },
+        {
+          "title": "Secure by default",
+          "body": "Trust-on-first-use host keys with SHA-256 fingerprints, and a changed key is a hard error. Secrets are stored only in your OS keychain, and only when you tick Remember.",
+          "icon": "shield"
+        },
+        {
+          "title": "Clean footprint",
+          "body": "Everything nanoTunnel puts on a server lives in ~/.nanotunnel and one click removes it all. Your dotfiles are never touched.",
+          "icon": "broom"
+        },
+        {
+          "title": "Cross-platform",
+          "body": "Linux (.deb, .rpm, AppImage), Windows, macOS and Android from one codebase built with Tauri, Rust and React.",
+          "icon": "devices"
+        },
+        {
+          "title": "Import from ~/.ssh/config",
+          "body": "Bring in the hosts you already have defined in your SSH config.",
+          "icon": "import"
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "app-two",
+      "name": "Coming soon",
+      "status": "soon",
+      "tagline": "Another small, sharp tool is in the works.",
+      "description": "",
+      "icon": "soon",
+      "accent": "#a78bfa",
+      "version": null,
+      "platforms": [],
+      "features": [],
+      "links": {}
+    },
+    {
+      "slug": "app-three",
+      "name": "Coming soon",
+      "status": "soon",
+      "tagline": "Another small, sharp tool is in the works.",
+      "description": "",
+      "icon": "soon",
+      "accent": "#34d399",
+      "version": null,
+      "platforms": [],
+      "features": [],
+      "links": {}
+    }
+  ]
+}
